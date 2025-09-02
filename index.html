@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis PESTEL: Talleres Textiles Clandestinos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        .pestel-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pestel-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .factor-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .factor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .factor-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .factor-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--accent-color);
+        }
+
+        .factor-card.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent-color);
+            transform: scale(1.02);
+        }
+
+        .factor-card.active::before {
+            transform: scaleX(1);
+        }
+
+        .political { --accent-color: #ff6b6b; }
+        .economic { --accent-color: #ffd93d; }
+        .social { --accent-color: #6bcf7f; }
+        .technological { --accent-color: #4ecdc4; }
+        .environmental { --accent-color: #45b7d1; }
+        .legal { --accent-color: #96ceb4; }
+
+        .factor-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .factor-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .stats-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05));
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .strategies-section {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .strategies-title {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .strategy-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--strategy-color);
+        }
+
+        .strategy-card:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .strategy-1 { --strategy-color: #ff6b6b; }
+        .strategy-2 { --strategy-color: #ffd93d; }
+        .strategy-3 { --strategy-color: #6bcf7f; }
+        .strategy-4 { --strategy-color: #4ecdc4; }
+        .strategy-5 { --strategy-color: #45b7d1; }
+        .strategy-6 { --strategy-color: #96ceb4; }
+        .strategy-7 { --strategy-color: #ff9ff3; }
+
+        .strategy-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            color: var(--strategy-color);
+        }
+
+        .strategy-description {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            opacity: 0.9;
+        }
+
+        .detail-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-panel.active {
+            right: 0;
+        }
+
+        .close-panel {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .close-panel:hover {
+            opacity: 1;
+        }
+
+        .detail-content h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .detail-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-content li {
+            margin-bottom: 0.8rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .detail-content li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .impact-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+        }
+
+        .high-impact { background: #ff4757; }
+        .medium-impact { background: #ffa502; }
+        .low-impact { background: #2ed573; }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .strategies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-panel {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles" id="particles"></div>
+    
+    <div class="header">
+        <h1>Análisis PESTEL</h1>
+        <p>Talleres Textiles Clandestinos en Buenos Aires</p>
+    </div>
+
+    <div class="main-container">
+        <div class="pestel-section">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Factores PESTEL</h2>
+            <div class="section-grid">
+                <div class="factor-card political" data-factor="political">
+                    <div class="factor-icon">🏛️</div>
+                    <div class="factor-title">Político</div>
+                    <span class="impact-indicator high-impact"></span>
+                    <p>Marco regulatorio ineficaz</p>
+                </div>
+                
+                <div class="factor-card economic" data-factor="economic">
+                    <div class="factor-icon">💰</div>
+                    <div class="factor-title">Económico</div>
+                    <span class="impact-indicator high-impact"></span>
+                    <p>Crisis e informalidad 42%</p>
+                </div>
+                
+                <div class="factor-card social" data-factor="social">
+                    <div class="factor-icon">👥</div>
+                    <div class="factor-title">Social</div>
+                    <span class="impact-indicator high-impact"></span>
+                    <p>200k trabajadores explotados</p>
+                </div>
+                
+                <div class="factor-card technological" data-factor="technological">
+                    <div class="factor-icon">⚙️</div>
+                    <div class="factor-title">Tecnológico</div>
+                    <span class="impact-indicator medium-impact"></span>
+                    <p>Maquinaria obsoleta y peligrosa</p>
+                </div>
+                
+                <div class="factor-card environmental" data-factor="environmental">
+                    <div class="factor-icon">🌍</div>
+                    <div class="factor-title">Ambiental</div>
+                    <span class="impact-indicator high-impact"></span>
+                    <p>92M toneladas residuos/año</p>
+                </div>
+                
+                <div class="factor-card legal" data-factor="legal">
+                    <div class="factor-icon">⚖️</div>
+                    <div class="factor-title">Legal</div>
+                    <span class="impact-indicator high-impact"></span>
+                    <p>Violaciones sistemáticas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Estadísticas Clave</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">96%</span>
+                    <div class="stat-label">Talleres con ilegalidades detectadas</div>
+                </div>
+                
+                <div class="stat-card">
+                    <span class="stat-number">2.19%</span>
+                    <div class="stat-label">Talleres habilitados legalmente</div>
+                </div>
+                
+                <div class="stat-card">
+                    <span class="stat-number">42%</span>
+                    <div class="stat-label">Informalidad laboral nacional</div>
+                </div>
+                
+                <div class="stat-card">
+                    <span class="stat-number">60%</span>
+                    <div class="stat-label">Prendas descartadas en <12 meses</div>
+                </div>
+            </div>
+            
+            <div style="background: rgba(255, 107, 107, 0.1); border-radius: 10px; padding: 1rem; border-left: 4px solid #ff6b6b;">
+                <h3 style="color: #ff6b6b; margin-bottom: 0.5rem;">Círculo Vicioso</h3>
+                <p style="font-size: 0.9rem;">Crisis económica → Demanda productos baratos → Talleres clandestinos → Explotación laboral → Mayor informalidad</p>
+            </div>
+        </div>
+
+        <div class="strategies-section">
+            <h2 class="strategies-title">Estrategias de Transformación</h2>
+            <div class="strategies-grid">
+                <div class="strategy-card strategy-1">
+                    <div class="strategy-title">🔍 Trazabilidad y Transparencia</div>
+                    <div class="strategy-description">
+                        Implementar blockchain y códigos QR para certificar origen ético. Los consumidores pueden conocer quién hizo su ropa y bajo qué condiciones.
+                    </div>
+                </div>
+                
+                <div class="strategy-card strategy-2">
+                    <div class="strategy-title">♻️ Diseño Circular y Upcycling</div>
+                    <div class="strategy-description">
+                        Crear plataformas de intercambio de residuos textiles. Transformar descartes en materia prima para nuevos productos.
+                    </div>
+                </div>
+                
+                <div class="strategy-card strategy-3">
+                    <div class="strategy-title">🇦🇷 Valorización de lo Local</div>
+                    <div class="strategy-description">
+                        Fortalecer "Hecho en Argentina" con narrativa de calidad, diseño único y trabajo digno frente al fast fashion global.
+                    </div>
+                </div>
+                
+                <div class="strategy-card strategy-4">
+                    <div class="strategy-title">🤝 Formalización Cooperativa</div>
+                    <div class="strategy-description">
+                        Crear cooperativas de costureros para compartir costos de legalización, espacios y compra de insumos.
+                    </div>
+                </div>
+                
+                <div class="strategy-card strategy-5">
+                    <div class="strategy-title">📱 Marketing de Experiencia</div>
+                    <div class="strategy-description">
+                        Open studios, storytelling real, historias de artesanos. Conectar emocionalmente al consumidor con el proceso.
+                    </div>
+                </div>
+                
+                <div class="strategy-card strategy-6">
+                    <div class="strategy-title">🏭 Hubs Textiles Éticos</div>
+                    <div class="strategy-description">
+                        Espacios físicos compartidos que agrupen talleres certificados, showrooms y capacitación en clusters sustentables.
+                    </div>
+                </div>
+                
+                <div class="strategy-card strategy-7">
+                    <div class="strategy-title">⚡ Intervención Integral</div>
+                    <div class="strategy-description">
+                        Abordaje multidimensional: controles laborales + inclusión social + regulación ambiental + educación al consumidor.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+        <button class="close-panel" onclick="closePanel()">✕</button>
+        <div class="detail-content" id="detailContent">
+            <!-- Content will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Factor details data
+        const factorDetails = {
+            political: {
+                title: "Factores Políticos",
+                color: "#ff6b6b",
+                content: `
+                    <h3>Legislación y Marco Regulatorio</h3>
+                    <ul>
+                        <li>Ley 26.842 de Trata de Personas violada sistemáticamente</li>
+                        <li>96% de inspecciones detectan ilegalidades</li>
+                        <li>Solo 2.19% de talleres cumple normativas</li>
+                        <li>Política migratoria facilita explotación</li>
+                    </ul>
+                    
+                    <h3>Respuesta Institucional</h3>
+                    <ul>
+                        <li>Intervención coordinada pero reactiva</li>
+                        <li>Prefectura, Gendarmería, MTEySS, Poder Judicial</li>
+                        <li>Clausuras frecuentes pero insuficientes</li>
+                        <li>Problema sistémico no resuelto</li>
+                    </ul>
+                `
+            },
+            economic: {
+                title: "Factores Económicos",
+                color: "#ffd93d",
+                content: `
+                    <h3>Contexto Macroeconómico</h3>
+                    <ul>
+                        <li>42% informalidad laboral (récord histórico)</li>
+                        <li>Crisis económica empuja hacia empleos precarios</li>
+                        <li>Competencia desleal por evasión fiscal</li>
+                        <li>Presión por productos baratos</li>
+                    </ul>
+                    
+                    <h3>Cadena Fast Fashion</h3>
+                    <ul>
+                        <li>Tercerización en talleres de bajo costo</li>
+                        <li>La Salada como mercado concentrador</li>
+                        <li>Modelo extractivo: ganancias a intermediarios</li>
+                        <li>Salarios de subsistencia para trabajadores</li>
+                    </ul>
+                `
+            },
+            social: {
+                title: "Factores Sociales",
+                color: "#6bcf7f",
+                content: `
+                    <h3>Vulnerabilidad Social</h3>
+                    <ul>
+                        <li>200,000 trabajadores en explotación</li>
+                        <li>Migrantes bolivianos y peruanos más vulnerables</li>
+                        <li>Barreras idiomáticas y situación irregular</li>
+                        <li>Familias enteras en talleres clandestinos</li>
+                    </ul>
+                    
+                    <h3>Patrones de Consumo</h3>
+                    <ul>
+                        <li>13 kg de ropa comprada por argentino/año</li>
+                        <li>60% de prendas descartadas en <12 meses</li>
+                        <li>Cultura del descarte vs. calidad</li>
+                        <li>Desconexión consumidor-condiciones producción</li>
+                    </ul>
+                `
+            },
+            technological: {
+                title: "Factores Tecnológicos",
+                color: "#4ecdc4",
+                content: `
+                    <h3>Obsolescencia Tecnológica</h3>
+                    <ul>
+                        <li>Maquinaria básica y peligrosa</li>
+                        <li>Equipos sin medidas de seguridad</li>
+                        <li>Métodos de producción ineficientes</li>
+                        <li>Brecha digital en trabajadores</li>
+                    </ul>
+                    
+                    <h3>E-commerce e IA</h3>
+                    <ul>
+                        <li>Plataformas sin control de origen</li>
+                        <li>Trazabilidad limitada de productos</li>
+                        <li>Big Data acelera ciclos de moda</li>
+                        <li>Presión por producción rápida</li>
+                    </ul>
+                `
+            },
+            environmental: {
+                title: "Factores Ambientales",
+                color: "#45b7d1",
+                content: `
+                    <h3>Impacto Global</h3>
+                    <ul>
+                        <li>92 millones toneladas residuos textiles/año</li>
+                        <li>10% emisiones gases efecto invernadero</li>
+                        <li>20% aguas residuales globales</li>
+                        <li>3,781 litros agua por par de jeans</li>
+                    </ul>
+                    
+                    <h3>Ciclo Insostenible</h3>
+                    <ul>
+                        <li>98M toneladas recursos no renovables</li>
+                        <li>85% fibras sintéticas (microplásticos)</li>
+                        <li>Modelo lineal: producir-usar-desechar</li>
+                        <li>Shein: 82% materiales sintéticos</li>
+                    </ul>
+                `
+            },
+            legal: {
+                title: "Factores Legales",
+                color: "#96ceb4",
+                content: `
+                    <h3>Marco Normativo Violado</h3>
+                    <ul>
+                        <li>Ley Contrato Trabajo: jornadas 15-18hs vs 8hs</li>
+                        <li>Normativas seguridad e higiene incumplidas</li>
+                        <li>Regulaciones habitacionales violadas</li>
+                        <li>Coexistencia irregular producción-vivienda</li>
+                    </ul>
+                    
+                    <h3>Desafíos Jurisdiccionales</h3>
+                    <ul>
+                        <li>Competencias superpuestas complejas</li>
+                        <li>Sanciones insuficientes como disuasión</li>
+                        <li>Dificultades probatorias por informalidad</li>
+                        <li>Temor de víctimas complica procesos</li>
+                    </ul>
+                `
+            }
+        };
+
+        // Event listeners for factor cards
+        document.querySelectorAll('.factor-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const factor = card.dataset.factor;
+                showDetails(factor);
+                
+                // Update active state
+                document.querySelectorAll('.factor-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            });
+        });
+
+        function showDetails(factor) {
+            const panel = document.getElementById('detailPanel');
+            const content = document.getElementById('detailContent');
+            const details = factorDetails[factor];
+            
+            content.innerHTML = `
+                <h2 style="color: ${details.color}; margin-bottom: 1rem;">${details.title}</h2>
+                ${details.content}
+            `;
+            content.style.setProperty('--accent-color', details.color);
+            
+            panel.classList.add('active');
+        }
+
+        function closePanel() {
+            document.getElementById('detailPanel').classList.remove('active');
+            document.querySelectorAll('.factor-card').forEach(c => c.classList.remove('active'));
+        }
+
+        // Strategy card hover effects
+        document.querySelectorAll('.strategy-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateX(10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateX(0) scale(1)';
+            });
+        });
+
+        // Initialize particles
+        createParticles();
+
+        // Add some dynamic effects
+        setInterval(() => {
+            const cards = document.querySelectorAll('.factor-card:not(.active)');
+            const randomCard = cards[Math.floor(Math.random() * cards.length)];
+            if (randomCard) {
+                randomCard.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    randomCard.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }, 3000);
+
+        // Close panel when clicking outside
+        document.addEventListener('click', (e) => {
+            const panel = document.getElementById('detailPanel');
+            if (!panel.contains(e.target) && !e.target.closest('.factor-card')) {
+                closePanel();
+            }
+        });
+
+        // Add ESC key to close panel
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePanel();
+            }
+        });
+    </script>
+</body>
+</html>
